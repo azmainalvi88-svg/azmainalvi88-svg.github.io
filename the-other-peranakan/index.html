@@ -402,6 +402,14 @@ h2.h{font-family:var(--hd);font-weight:400;font-size:clamp(2rem,4.6vw,3.6rem);li
 .acl button{background:transparent;border:0;color:#fff;width:3.4cqw;height:3.4cqw;min-width:28px;min-height:28px;display:grid;place-items:center;border-radius:50%;font-size:2cqw}
 .acl button:hover{background:rgba(255,255,255,.18)}
 .abar{flex:1;height:.7cqw;min-height:5px;border-radius:9px;background:rgba(255,255,255,.28);cursor:pointer;position:relative}
+.astage.paused #alay *{animation-play-state:paused!important}
+.acl .sk{width:auto;min-width:0;padding:0 1cqw;border-radius:99px;font-size:1.3cqw;font-weight:700;gap:.3cqw}
+.abar::before{content:"";position:absolute;left:0;right:0;top:-1.2cqw;bottom:-1.2cqw}
+.abar #aknob{position:absolute;top:50%;width:1.5cqw;height:1.5cqw;min-width:11px;min-height:11px;margin:-.75cqw 0 0 -.75cqw;border-radius:50%;background:#fff;box-shadow:0 0 .6cqw rgba(0,0,0,.4);left:0;pointer-events:none}
+.apv{position:absolute;bottom:calc(100% + 1.6cqw);width:20cqw;transform:translateX(-50%);border-radius:1cqw;overflow:hidden;border:.25cqw solid #fff;background:#0a3732;box-shadow:0 1cqw 2.6cqw rgba(0,0,0,.5);display:none;pointer-events:none;z-index:7}
+.apv .im{height:11.25cqw;background-size:cover;background-position:center}
+.apv .tx{padding:.6cqw .9cqw .8cqw;font-size:1.15cqw;line-height:1.25;color:#fff;background:#0a3732}
+.apv .tx b{display:block;color:#44c4b1;font-size:1.2cqw}
 .abar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:#44c4b1;width:0}
 .atm{font-size:1.4cqw;font-weight:600;min-width:7cqw;text-align:center}
 .acap{position:absolute;left:8cqw;right:8cqw;bottom:4.6cqw;z-index:3;text-align:center;font-size:2cqw;font-weight:600;line-height:1.35;pointer-events:none}
@@ -1079,13 +1087,22 @@ const A={t:0,playing:false,scene:-1,raf:0,last:0,vo:null,mu:null,muted:false,end
 const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function aMount(){
  const poster=`<button class="apos" id="apos" aria-label="Play the infographic animation"><svg class="ptile" viewBox="0 0 900 899" width="900" height="899" style="position:absolute">${tileMarkup([0,1,2,3],false,true)}</svg><div class="pt"><div class="pk">Infographic animation</div><h3>The Other<br>Peranakan</h3><p>Discover the heritage you haven't heard of.</p><span class="pl"><i></i>Watch the story</span></div><span class="pdur">About a minute · sound on</span></button>`;
- $('#gg').innerHTML=`<div class="avid"><div class="astage paused" id="astage">${poster}<div id="alay"></div><div class="acap" id="acap" aria-live="polite"></div><button class="rep" id="arep">↻ Watch again</button><div class="acl"><button id="aplay" aria-label="Play or pause">▶</button><div class="atm" id="atm">0:00</div><div class="abar" id="abar"><i id="afill"></i></div><button id="amute" aria-label="Mute or unmute">🔊</button><button id="afs" aria-label="Fullscreen">⛶</button></div></div></div>`;
+ $('#gg').innerHTML=`<div class="avid"><div class="astage paused" id="astage">${poster}<div id="alay"></div><div class="acap" id="acap" aria-live="polite"></div><button class="rep" id="arep">↻ Watch again</button><div class="acl"><button id="aplay" aria-label="Play or pause">▶</button><button class="sk" id="ab10" aria-label="Back 10 seconds">↺ 10</button><button class="sk" id="ab5" aria-label="Back 5 seconds">↺ 5</button><button class="sk" id="af5" aria-label="Forward 5 seconds">5 ↻</button><button class="sk" id="af10" aria-label="Forward 10 seconds">10 ↻</button><div class="atm" id="atm">0:00</div><div class="abar" id="abar"><i id="afill"></i><b id="aknob"></b><div class="apv" id="apv"><div class="im" id="apvi"></div><div class="tx" id="apvt"></div></div></div><button id="amute" aria-label="Mute or unmute">🔊</button><button id="afs" aria-label="Fullscreen">⛶</button></div></div></div>`;
  const pt=$('#apos .ptile');if(pt){pt.removeAttribute('width');pt.removeAttribute('height')}
  $('#apos').onclick=()=>aStart();$('#arep').onclick=()=>aStart();
  $('#aplay').onclick=()=>A.playing?aPause():aResume();
  $('#amute').onclick=()=>{A.muted=!A.muted;if(A.vo)A.vo.muted=A.muted;if(A.mu)A.mu.muted=A.muted;$('#amute').textContent=A.muted?'🔇':'🔊'};
  $('#afs').onclick=()=>{const s=$('#astage');if(document.fullscreenElement)document.exitFullscreen();else if(s.requestFullscreen)s.requestFullscreen()};
- $('#abar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();aSeek((e.clientX-r.left)/r.width*A.end)};
+ const bar=$('#abar'),frac=e=>{const r=bar.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
+ const PV=['bg-dark.jpg','bg-mint.jpg','bg-peach.jpg','bg-tile.jpg','bg-mint.jpg','stop1.png','stop2.png','stop3.png','stop4.png','bg-dark.jpg'],PN=['Title','Another Melaka','Tamil traders','Three worlds','The route','Chetti Museum','Kampung Chetti','Sri Muthu Mariamman','Sri Poyatha Temple','Invitation'];
+ const pv=$('#apv');
+ const showPv=e=>{const f=frac(e),t=f*A.end,sc=aSceneAt(t);pv.style.display='block';const w=pv.offsetWidth,bw=bar.getBoundingClientRect().width;pv.style.left=Math.max(w/2,Math.min(bw-w/2,f*bw))+'px';$('#apvi').style.backgroundImage=`url(${MA}${PV[sc]})`;$('#apvt').innerHTML=`<b>${fmt(t)}</b>${esc(PN[sc])}`};
+ bar.addEventListener('mousemove',showPv);bar.addEventListener('mouseleave',()=>{pv.style.display='none'});
+ let drag=false;bar.addEventListener('pointerdown',e=>{drag=true;try{bar.setPointerCapture(e.pointerId)}catch(_){}aSeek(frac(e)*A.end,true)});
+ bar.addEventListener('pointermove',e=>{if(drag)aSeek(frac(e)*A.end,true)});
+ const up=()=>{if(drag){drag=false;aSyncAudio(true)}};bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up);
+ [['ab10',-10],['ab5',-5],['af5',5],['af10',10]].forEach(([id,d])=>{$('#'+id).onclick=()=>aSeek(A.t+d)});
+ $('#astage').tabIndex=0;$('#astage').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){aSeek(A.t-5);e.preventDefault()}else if(e.key==='ArrowRight'){aSeek(A.t+5);e.preventDefault()}else if(e.key===' '&&e.target.id==='astage'){A.playing?aPause():aResume();e.preventDefault()}});
  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();aPreload()}},{rootMargin:'400px'});io.observe($('#astage'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&A.playing)aPause()});
 }
@@ -1093,20 +1110,20 @@ function aPreload(){['bg-dark.jpg','bg-mint.jpg','bg-tile.jpg','bg-peach.jpg','t
  A.vo=new Audio();A.vo.preload='auto';A.vo.src=AN.voSrc;A.vo.addEventListener('loadedmetadata',()=>{A.voOK=true;A.end=Math.max(AN.end,AN.voOff+A.vo.duration+6)});A.vo.addEventListener('error',()=>{A.voOK=false});
  A.mu=new Audio();A.mu.preload='auto';A.mu.loop=false;A.mu.src=AN.muSrc;A.mu.volume=AN.musicVol}
 function aStart(){if(!A.vo)aPreload();$('#apos').style.display='none';$('#astage').classList.remove('ended');A.t=0;A.scene=-1;aResume(true)}
-function aSyncAudio(){const t=A.t;try{if(A.vo&&A.voOK){const vt=t-AN.voOff;if(vt>=0&&vt<A.vo.duration){if(Math.abs(A.vo.currentTime-vt)>.35)A.vo.currentTime=vt;if(A.playing&&A.vo.paused)A.vo.play().catch(()=>{})}else{A.vo.pause()}}
- if(A.mu){if(t<A.mu.duration){if(Math.abs(A.mu.currentTime-t)>.5)A.mu.currentTime=t;if(A.playing&&A.mu.paused)A.mu.play().catch(()=>{})}}}catch(e){}}
+function aSyncAudio(hard){const t=A.t;try{if(A.vo&&A.voOK){const vt=t-AN.voOff;if(vt>=0&&vt<A.vo.duration){if((hard||!A.vo.seeking)&&Math.abs(A.vo.currentTime-vt)>(hard?.05:.6))A.vo.currentTime=vt;if(A.playing&&A.vo.paused)A.vo.play().catch(()=>{})}else{A.vo.pause()}}
+ if(A.mu){if(t<A.mu.duration){if((hard||!A.mu.seeking)&&Math.abs(A.mu.currentTime-t)>(hard?.05:.8))A.mu.currentTime=t;if(A.playing&&A.mu.paused)A.mu.play().catch(()=>{})}}}catch(e){}}
 function aResume(){A.playing=true;A.last=performance.now();$('#astage').classList.remove('paused');$('#aplay').textContent='❚❚';aSyncAudio();cancelAnimationFrame(A.raf);A.raf=requestAnimationFrame(aTick)}
 function aPause(){A.playing=false;$('#astage').classList.add('paused');$('#aplay').textContent='▶';try{A.vo&&A.vo.pause();A.mu&&A.mu.pause()}catch(e){}cancelAnimationFrame(A.raf)}
-function aSeek(t){A.t=Math.max(0,Math.min(A.end-.1,t));A.scene=-1;aSyncAudio();aRender();$('#astage').classList.remove('ended')}
+function aSeek(t,soft){A.t=Math.max(0,Math.min(A.end-.1,t));$('#astage').classList.remove('ended');if(soft){aRender();return}aSyncAudio(true);aRender(true)}
 function aFinish(){A.playing=false;$('#astage').classList.add('paused','ended');$('#aplay').textContent='▶';try{A.vo&&A.vo.pause();A.mu&&A.mu.pause()}catch(e){}A.t=A.end;aRender()}
 function aTick(ts){if(!A.playing)return;A.t+=Math.min(.1,(ts-A.last)/1000);A.last=ts;if(A.t>=A.end){aFinish();return}aSyncAudio();aRender();A.raf=requestAnimationFrame(aTick)}
 function aSceneAt(t){let s=0;for(let i=0;i<AN.cues.length;i++)if(t>=AN.cues[i])s=i;return s}
-function aRender(){
+function aRender(force){
  const t=A.t,s=aSceneAt(t);
- if(s!==A.scene){A.scene=s;$('#alay').innerHTML=`<div class="sl">${SC[s]()}</div>`;A.cap=-1}
+ if(s!==A.scene||force){const fresh=s!==A.scene;A.scene=s;$('#alay').innerHTML=`<div class="sl">${SC[s]()}</div>`;A.cap=-1;const off=(t-AN.cues[s])*1000;if(off>40)try{$('#alay').getAnimations({subtree:true}).forEach(a=>{try{a.currentTime=off}catch(_){}})}catch(e){}}
  const st=AN.cues[s],en=s<AN.cues.length-1?AN.cues[s+1]:A.end,lines=CAPS[s],k=Math.min(lines.length-1,Math.floor((t-st)/(en-st)*lines.length));
  if(k!==A.cap){A.cap=k;$('#acap').innerHTML=`<span>${esc(lines[k])}</span>`}
- $('#afill').style.width=(t/A.end*100)+'%';$('#atm').textContent=fmt(t)+' / '+fmt(A.end);
+ $('#afill').style.width=(t/A.end*100)+'%';$('#aknob').style.left=(t/A.end*100)+'%';$('#atm').textContent=fmt(t)+' / '+fmt(A.end);
  if(A.mu&&A.end-t<3)A.mu.volume=Math.max(0,AN.musicVol*(A.end-t)/3);else if(A.mu)A.mu.volume=AN.musicVol;
 }
 aMount();
