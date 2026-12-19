@@ -291,7 +291,7 @@ h2.h{font-family:var(--hd);font-weight:400;font-size:clamp(2rem,4.6vw,3.6rem);li
     <p class="sub rv">Every stop has three glowing hotspots. Tap them, read or listen to what they reveal, and the matching quarter of the tile lights up.</p>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="xgrid">
-      <div class="scene" id="scene"></div>
+      <div class="xl"><div class="scene" id="scene"></div><div id="pslot"></div></div>
       <aside class="panel" id="panel"></aside>
     </div>
   </div>
@@ -471,6 +471,18 @@ footer .fine{max-width:1120px;margin:30px auto 0;padding-top:18px;border-top:1px
 .pfig img{width:100%;height:150px;object-fit:cover;display:block}
 .pfig figcaption{font-size:.72rem;color:#b8d9d1;padding:6px 10px}
 .pfig figcaption a{color:#9fe3d6}
+.pgrid{display:grid;grid-template-columns:repeat(var(--pc,2),1fr);gap:8px;margin:14px 0 4px}
+.pgb{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;background:rgba(0,0,0,.25);cursor:zoom-in;aspect-ratio:1/1}
+.pgb.main{grid-column:1/-1;aspect-ratio:16/9}
+.pgrid[style*="--pc:1"] .pgb:not(.main){aspect-ratio:16/8}
+.pgb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.pgb:hover img,.pgb:focus-visible img{transform:scale(1.06)}
+.pgb span{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 7px;font-size:.72rem;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.pgcr{font-size:.72rem;color:#b8d9d1;margin:0 0 4px}
+.xl{min-width:0}
+.pgh{margin:20px 0 0;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--aqua)}
+.xl .pfig img{height:auto;max-height:340px}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,1fr)!important}}
 .gi img.gph{width:100%;height:100%;object-fit:cover;display:block}
 .lb img{width:100%;height:auto;max-height:80vh;object-fit:contain;border-radius:18px;display:block}
 .lb p a{color:#9fe3d6}
@@ -584,9 +596,9 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const FP='https://commons.wikimedia.org/wiki/Special:FilePath/';
 const PHOTOS={
  museum:{local:'photos/chetti-museum.jpg',remote:FP+'Chitty_Museum.JPG?width=1400',credit:'Chongkian · CC BY-SA 4.0 · Wikimedia Commons',page:'https://commons.wikimedia.org/wiki/File:Chitty_Museum.JPG'},
- village:{local:'photos/kampung-chetti.jpg',remote:FP+'Chitti_Village.JPG?width=1400',credit:'Chongkian · CC BY-SA 4.0 · Wikimedia Commons',page:'https://commons.wikimedia.org/wiki/File:Chitti_Village.JPG'},
+ village:{local:'photos/kampung-chetti.jpg',remote:FP+'Chitti_Village.JPG?width=1400',credit:'Chongkian · CC BY-SA 4.0 · Wikimedia Commons',page:'https://commons.wikimedia.org/wiki/File:Chitti_Village.JPG',more:[{f:'Kampung_Chetti_Tengkera,_Melaka_model_(230824).jpg',t:'Scale model of Kampung Chetti',c:'*angys* · CC BY-SA 4.0 · Wikimedia Commons'}]},
  mari:{local:'photos/sri-muthu-mariamman.jpg',remote:'',credit:'',page:''},
- poyatha:{local:'photos/sri-poyatha.jpg',remote:FP+'Sri_Poyatha_Moorthi_Temple_Melaka.jpg?width=1400',credit:'Philip Nalangan · CC BY 4.0 · Wikimedia Commons',page:'https://commons.wikimedia.org/wiki/File:Sri_Poyatha_Moorthi_Temple_Melaka.jpg'}
+ poyatha:{local:'photos/sri-poyatha.jpg',remote:FP+'Sri_Poyatha_Moorthi_Temple_Melaka.jpg?width=1400',credit:'Philip Nalangan · CC BY 4.0 · Wikimedia Commons',page:'https://commons.wikimedia.org/wiki/File:Sri_Poyatha_Moorthi_Temple_Melaka.jpg',more:[{f:'Sri-Poyyatha-Vinayagar-Moorthi-Temple-2204.jpg',t:'',c:'Vmenkov · CC BY-SA 3.0 · Wikimedia Commons'},{f:'Sri-Poyyatha-Vinayagar-Moorthi-Temple-2205.jpg',t:'',c:'Vmenkov · CC BY-SA 3.0 · Wikimedia Commons'},{f:'2016_Malakka,_Świątynia_Sri_Poyyatha_Vinayagar_Moorthi_(01).jpg',t:'',c:'Marcin Konsek · CC BY-SA 4.0 · Wikimedia Commons'},{f:'2016_Malakka,_Świątynia_Sri_Poyyatha_Vinayagar_Moorthi_(02).jpg',t:'',c:'Marcin Konsek · CC BY-SA 4.0 · Wikimedia Commons'}]}
 };
 const PH={};
 const SOCIAL_SRC='social-post.jpg';
@@ -775,7 +787,7 @@ function renderStop(){
  $$('.hs').forEach(b=>b.addEventListener('click',()=>reveal(+b.dataset.h)));
  $('#panel').innerHTML=`<div class="k">Stop ${cur+1} of 4 · ${s.kind}</div><h3 id="pt">Tap a glowing dot</h3><div class="txt" id="px">Each dot hides a short story about <b>${s.short}</b>. Find all three to unlock this quarter of the tile.</div>
   <div class="row" id="prow"></div><div class="chips" id="chips">${s.hs.map((h,i)=>`<span class="chip ${seen.includes(i)?'':'off'}" data-c="${i}">${i+1}. ${h.t}</span>`).join('')}</div>
-  <div id="pslot"></div><div class="facts"><b>Visitor note:</b> ${s.facts}<br><a style="color:#9fe3d6" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}">Open directions in Google Maps ↗</a></div>
+  <div class="facts"><b>Visitor note:</b> ${s.facts}<br><a style="color:#9fe3d6" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}">Open directions in Google Maps ↗</a></div>
   <div class="stepper"><button class="btn sec" id="prev" ${cur===0?'disabled style="opacity:.4"':''}>← Previous</button><button class="btn sec" id="next">${cur===3?'See passport →':'Next stop →'}</button></div>`;
  $$('.chip').forEach(c=>c.addEventListener('click',()=>{if(seen.includes(+c.dataset.c))reveal(+c.dataset.c,true)}));
  $('#prev').onclick=()=>{if(cur>0){cur--;renderStop()}};$('#next').onclick=()=>{if(cur<3){cur++;renderStop()}else $('#passport').scrollIntoView({behavior:'smooth'})};
@@ -920,14 +932,20 @@ renderMyBooks();
 
 /* ====================== PHOTOS ====================== */
 function tryImg(src){return new Promise(r=>{if(!src)return r(false);try{const i=new Image();i.onload=()=>r(true);i.onerror=()=>r(false);i.src=src}catch(e){r(false)}})}
-function photoCredit(k){const p=PH[k];if(!p||!p.credit)return '';const t=esc(p.credit);return p.page?`<a href="${esc(p.page)}" target="_blank" rel="noopener">Photo: ${t}</a>`:'Photo: '+t}
-function photoFig(k){const p=PH[k];if(!p)return '';const nm=(STOPS.find(x=>x.scene===k)||{}).name||'';return `<figure class="pfig"><button class="pfb" data-pk="${k}" aria-label="Open the photo of ${esc(nm)}"><img src="${esc(p.src)}" alt="Photo of ${esc(nm)}" loading="lazy"></button>${p.credit?`<figcaption>${photoCredit(k)}</figcaption>`:''}</figure>`}
-function bindPslot(){const el=$('#pslot');if(!el)return;el.innerHTML=photoFig(STOPS[cur].scene);$$('.pfb',el).forEach(b=>b.onclick=()=>openPhoto(b.dataset.pk))}
-function openPhoto(k){const p=PH[k];if(!p)return;const g=GAL.find(x=>x[0]===k);$('#lbS').innerHTML=`<img src="${esc(p.src)}" alt="${esc(g?g[1]:k)}">`;$('#lbP').innerHTML=(g?esc(g[1])+(p.credit?' · ':''):'')+photoCredit(k);$('#lb').classList.add('open')}
+function credHtml(p){if(!p||!p.credit)return '';const t=esc(p.credit);return p.page?`<a href="${esc(p.page)}" target="_blank" rel="noopener">Photo: ${t}</a>`:'Photo: '+t}
+function photoCredit(k){return credHtml(PH[k])}
+function photoAll(k){const p=PH[k];return p?[p].concat(p.more||[]):[]}
+function photoFig(k){const a=photoAll(k);if(!a.length)return '';const nm=(STOPS.find(x=>x.scene===k)||{}).name||'';
+ if(a.length===1){const p=a[0];return `<div class="pgh">Photo from the stop</div><figure class="pfig"><button class="pfb" data-pk="${k}" data-i="0" aria-label="Open the photo of ${esc(nm)}"><img src="${esc(p.src)}" alt="Photo of ${esc(nm)}" loading="lazy"></button>${p.credit?`<figcaption>${credHtml(p)}</figcaption>`:''}</figure>`}
+ const cols=Math.min(a.length-1,4);
+ return `<div class="pgh">Photos from the stop</div><div class="pgrid" style="--pc:${cols}">${a.map((p,i)=>`<button class="pgb${i?'':' main'}" data-pk="${k}" data-i="${i}" aria-label="Open photo ${i+1} of ${a.length}: ${esc(nm)}"><img src="${esc(p.src)}" alt="${esc(p.cap||'Photo of '+nm)}" loading="lazy">${p.cap?`<span>${esc(p.cap)}</span>`:''}</button>`).join('')}</div><p class="pgcr">${a.length} photographs · tap any photo to enlarge</p>`}
+function bindPslot(){const el=$('#pslot');if(!el)return;el.innerHTML=photoFig(STOPS[cur].scene);$$('.pfb,.pgb',el).forEach(b=>b.onclick=()=>openPhoto(b.dataset.pk,+b.dataset.i||0))}
+function openPhoto(k,i){i=i||0;const p=photoAll(k)[i];if(!p)return;const g=GAL.find(x=>x[0]===k);$('#lbS').innerHTML=`<img src="${esc(p.src)}" alt="${esc(g?g[1]:k)}">`;$('#lbP').innerHTML=(g?esc(g[1])+(p.cap?' — '+esc(p.cap):'')+(p.credit?' · ':''):'')+credHtml(p);$('#lb').classList.add('open')}
 function updGallery(){$$('.gi[data-g]').forEach(b=>{const g=GAL[+b.dataset.g],p=PH[g[0]];if(p){b.innerHTML=`<img class="gph" src="${esc(p.src)}" alt="Photo of ${esc(g[1])}" loading="lazy"><span class="cap">${esc(g[1])}<small>${esc(g[2])} · Photo${p.credit?' · '+esc(p.credit.split(' · ')[0]):''}</small></span>`}})}
-function updCredits(){const el=$('#phCred');if(!el)return;const used=Object.keys(PH).filter(k=>PH[k].credit);el.innerHTML=used.length?'Photographs: '+used.map(k=>{const g=GAL.find(x=>x[0]===k);return esc(g[1])+' — '+photoCredit(k).replace('Photo: ','')}).join('; ')+'. ':''}
+function updCredits(){const el=$('#phCred');if(!el)return;const used=Object.keys(PH).filter(k=>PH[k].credit);el.innerHTML=used.length?'Photographs: '+used.map(k=>{const g=GAL.find(x=>x[0]===k);return esc(g[1])+' — '+[...new Map(photoAll(k).filter(p=>p.credit).map(p=>[p.credit,p])).values()].map(p=>credHtml(p).replace('Photo: ','').replace(' · Wikimedia Commons','')).join(', ')}).join('; ')+'. ':''}
 async function loadPhotos(){
  await Promise.all(Object.keys(PHOTOS).map(async k=>{const p=PHOTOS[k];if(await tryImg(p.local)){PH[k]={src:p.local,credit:(window.PHOTO_CREDITS&&window.PHOTO_CREDITS[k])||'',page:''}}else if(await tryImg(p.remote)){PH[k]={src:p.remote,credit:p.credit,page:p.page}}}));
+ await Promise.all(Object.keys(PHOTOS).map(async k=>{const arr=PHOTOS[k].more||[];if(!arr.length)return;const ok=(await Promise.all(arr.map(async m=>{const src=FP+encodeURIComponent(m.f)+'?width=900';return(await tryImg(src))?{src,credit:m.c,page:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(m.f),cap:m.t}:null}))).filter(Boolean);if(!ok.length)return;if(PH[k])PH[k].more=ok;else{PH[k]=ok.shift();PH[k].more=ok}}));
  try{updGallery();bindPslot();updCredits()}catch(e){}
  if(await tryImg(SOCIAL_SRC)){const el=$('#soc');if(el){el.hidden=false;el.innerHTML=`<button class="sb" id="socB" aria-label="Open the social media post"><img src="${SOCIAL_SRC}" alt="The Other Peranakan social media post" loading="lazy"></button><div><span class="kicker">The campaign post</span><h3>Share the story with someone new</h3><p>Our Instagram and Facebook post invites travelers to discover Melaka's other Peranakan heritage. Save it, post it, and send it to a friend who has never heard of the Chetti.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn pri" href="${SOCIAL_SRC}" download="the-other-peranakan-post.jpg">Save the post</a></div></div>`;$('#socB').onclick=()=>{$('#lbS').innerHTML=`<img src="${SOCIAL_SRC}" alt="The Other Peranakan social media post">`;$('#lbP').textContent='Social media single post';$('#lb').classList.add('open')}}}
 }
