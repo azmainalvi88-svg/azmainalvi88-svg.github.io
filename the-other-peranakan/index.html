@@ -679,12 +679,12 @@ const SOCIAL_SRC='social-post.jpg';
 
 /* ====================== STATE ====================== */
 let state={hs:{0:[],1:[],2:[],3:[]}};
-try{const s=JSON.parse(localStorage.getItem('top_progress_v1')||'null');if(s&&s.hs)state=s}catch(e){}
-const save=()=>{try{localStorage.setItem('top_progress_v1',JSON.stringify(state))}catch(e){}};
+try{localStorage.removeItem('top_progress_v1')}catch(e){}
+const save=()=>{};/* progress is per visit: every load starts at zero */
 const doneStop=i=>state.hs[i].length>=3;
 const nDone=()=>STOPS.filter(s=>doneStop(s.id)).length;
 const nHs=()=>STOPS.reduce((a,s)=>a+state.hs[s.id].length,0);
-let cur=Math.max(0,Math.min(3,+state.cur||0));
+let cur=0;
 
 /* ====================== TILE ====================== */
 const TILECSS='.m{fill:var(--m)}.t{fill:var(--t)}.d{fill:var(--d)}.lk{--m:#dfeae6;--t:#b2cac3;--d:#85a29a}.lkd{--m:#c9fdf5;--t:#44c4b1;--d:#2c7a6d}.hov{--m:#fdd3ad;--t:#2c7a6d;--d:#143a33;opacity:0;transition:opacity .3s;pointer-events:none}.op{--m:#c9fdf5;--t:#44c4b1;--d:#2c7a6d}';
@@ -964,6 +964,7 @@ function submitBook(e){
  if(!$('#bkAg').checked)return err('Please tick the box to confirm you have read the note.','bkAg');
  const b={ref:newRef(),ids:stopIds(g('bkStop')),date,tod:g('bkTod'),n,name,mail,tel:g('bkTel'),note:g('bkNote'),at:Date.now(),status:'confirmed'};
  BOOKS.unshift(b);saveBooks();renderConfirm(b);renderMyBooks();
+ if(MAIL_TO){mailStatus(b,'wait');sendBookingMail(b).then(()=>mailStatus(b,'ok')).catch(()=>mailStatus(b,'fail'))}
 }
 const icsT=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
 function icsFor(b){
@@ -972,6 +973,14 @@ function icsFor(b){
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Other Peranakan//Visit plan//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+b.ref+'@the-other-peranakan','DTSTAMP:'+st,'DTSTART:'+d+'T'+t[1]+'00','DTEND:'+d+'T'+t[2]+'00','SUMMARY:'+icsT('Chetti heritage visit: '+stopsLabel(b.ids)),'LOCATION:'+icsT(loc),'DESCRIPTION:'+icsT('Booking reference '+b.ref+'. '+b.n+' visitor(s). Time of day: '+t[0]+'. Please confirm opening hours and fees with each site. Dress modestly at temples and ask before taking photographs.'),'END:VEVENT','END:VCALENDAR'].join('\r\n')
 }
 function bkText(b){const t=TOD[b.tod];return 'Booking confirmed: The Other Peranakan, Melaka\nReference: '+b.ref+'\nVisit: '+stopsLabel(b.ids)+'\nDate: '+prettyDate(b.date)+' ('+t[0]+', '+t[3]+')\nVisitors: '+b.n+'\nName: '+b.name+'\nPlease confirm opening hours and fees with each site before you go.'}
+const MAIL_TO='';/* owner Gmail goes here */
+async function sendBookingMail(b){
+ const t=TOD[b.tod],body={_subject:'Booking confirmed '+b.ref+': The Other Peranakan',_template:'table',_captcha:'false',_replyto:b.mail,email:b.mail,name:b.name,reference:b.ref,visit:stopsLabel(b.ids),date:prettyDate(b.date),time_of_day:t[0]+' ('+t[3]+')',visitors:String(b.n),phone:b.tel||'-',notes:b.note||'-',_autoresponse:bkText(b)};
+ const r=await fetch('https://formsubmit.co/ajax/'+MAIL_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok||String(j.success)==='false')throw new Error(j.message||'send failed');
+}
+function mailStatus(b,state){const el=$('#bkMs');if(!el)return;el.className='bk-note';if(state==='ok'){el.textContent='A confirmation email has been sent to '+b.mail+'. Please check your inbox (and spam folder).';b.mailed=true}else if(state==='fail'){el.textContent='We could not send the email just now. Your booking is saved here. Tap "Email me this" to send it from your own mail app.'}else el.textContent='Sending your confirmation email to '+b.mail+'…'}
 function renderConfirm(b){
  const t=TOD[b.tod],cx=b.status==='canceled';
  $('#bkBody').innerHTML=`<div class="bk-tick" aria-hidden="true" ${cx?'style="background:#b4552d"':''}>${cx?'×':'✓'}</div><h3 id="bkT">${cx?'Booking canceled':'Booking confirmed'}</h3>
@@ -979,7 +988,7 @@ function renderConfirm(b){
  <table class="bk-sum"><tr><td>Visit</td><td><b>${esc(stopsLabel(b.ids))}</b></td></tr><tr><td>Date</td><td>${esc(prettyDate(b.date))}</td></tr><tr><td>Time of day</td><td>${t[0]} (${t[3]})</td></tr><tr><td>Visitors</td><td>${b.n}</td></tr><tr><td>Name</td><td>${esc(b.name)}</td></tr><tr><td>Email</td><td>${esc(b.mail)}</td></tr>${b.tel?`<tr><td>Phone</td><td>${esc(b.tel)}</td></tr>`:''}${b.note?`<tr><td>Notes</td><td>${esc(b.note)}</td></tr>`:''}</table>
  ${cx?'':`<div class="bk-act"><button class="btn pri" id="bkIcs">Add to calendar</button><button class="btn sec" id="bkMe">Email me this</button><button class="btn sec" id="bkWa">Share on WhatsApp</button><button class="btn sec" id="bkPr">Print or save as PDF</button></div>`}
  <div class="bk-act">${cx?'':'<button class="btn sec" id="bkCx">Cancel this booking</button>'}<button class="btn sec" id="bkAgain">Book another visit</button><button class="btn sec" id="bkDone">Close</button></div>
- <p class="bk-note">Please confirm opening hours and fees with each site before you go.</p>`;
+ <p class="bk-note" id="bkMs"></p><p class="bk-note">Please confirm opening hours and fees with each site before you go.</p>`;
  if(!cx){
   $('#bkIcs').onclick=()=>{try{const u=URL.createObjectURL(new Blob([icsFor(b)],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download='chetti-visit-'+b.ref+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(e){alert('Calendar download is not available here.')}};
   $('#bkMe').onclick=()=>{location.href='mailto:'+encodeURIComponent(b.mail)+'?subject='+encodeURIComponent('Booking confirmed '+b.ref+': The Other Peranakan')+'&body='+encodeURIComponent(bkText(b))};
