@@ -973,7 +973,7 @@ function icsFor(b){
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Other Peranakan//Visit plan//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+b.ref+'@the-other-peranakan','DTSTAMP:'+st,'DTSTART:'+d+'T'+t[1]+'00','DTEND:'+d+'T'+t[2]+'00','SUMMARY:'+icsT('Chetti heritage visit: '+stopsLabel(b.ids)),'LOCATION:'+icsT(loc),'DESCRIPTION:'+icsT('Booking reference '+b.ref+'. '+b.n+' visitor(s). Time of day: '+t[0]+'. Please confirm opening hours and fees with each site. Dress modestly at temples and ask before taking photographs.'),'END:VEVENT','END:VCALENDAR'].join('\r\n')
 }
 function bkText(b){const t=TOD[b.tod];return 'Booking confirmed: The Other Peranakan, Melaka\nReference: '+b.ref+'\nVisit: '+stopsLabel(b.ids)+'\nDate: '+prettyDate(b.date)+' ('+t[0]+', '+t[3]+')\nVisitors: '+b.n+'\nName: '+b.name+'\nPlease confirm opening hours and fees with each site before you go.'}
-const MAIL_TO='';/* owner Gmail goes here */
+const MAIL_TO='azmainalvi88@gmail.com';
 async function sendBookingMail(b){
  const t=TOD[b.tod],body={_subject:'Booking confirmed '+b.ref+': The Other Peranakan',_template:'table',_captcha:'false',_replyto:b.mail,email:b.mail,name:b.name,reference:b.ref,visit:stopsLabel(b.ids),date:prettyDate(b.date),time_of_day:t[0]+' ('+t[3]+')',visitors:String(b.n),phone:b.tel||'-',notes:b.note||'-',_autoresponse:bkText(b)};
  const r=await fetch('https://formsubmit.co/ajax/'+MAIL_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
