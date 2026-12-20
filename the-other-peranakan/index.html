@@ -254,6 +254,7 @@ h2.h{font-family:var(--hd);font-weight:400;font-size:clamp(2rem,4.6vw,3.6rem);li
 .tab.done .tn::before{content:"✓"}.tab.done .tn span{display:none}
 .xgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:start}
 .scene{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.14);background:#111;aspect-ratio:16/9;touch-action:pan-y}
+.scene img.sc.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.045);transition:transform .2s ease-out;transform-origin:50% 55%;background:#cfeee8}
 .scene svg.sc{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .2s ease-out;transform-origin:50% 60%}
 .scene .lab{position:absolute;left:14px;top:14px;background:rgba(10,55,50,.85);padding:6px 12px;border-radius:99px;font-size:.78rem;font-weight:600;border:1px solid var(--aqua);z-index:3}
 .scene .cnt{position:absolute;right:14px;top:14px;background:var(--peach);color:var(--ptxt);padding:6px 14px;border-radius:99px;font-weight:700;font-size:.85rem;z-index:3}
@@ -448,7 +449,6 @@ html[data-theme=dark] .asr{color:#b8d9d1}
 @media(max-width:700px){.acap{font-size:2.6cqw}.apos p{display:none}}
 @keyframes acin{from{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.5)}to{opacity:.92;transform:none}}
 </style>
-<style>.igw{max-width:540px;margin:40px auto 0}.igt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.igf{width:100%;height:640px;border:0;border-radius:18px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.18)}</style>
 <section class="sec gal" id="gallery">
   <div class="wrap">
     <span class="kicker rv">Chapter five · The film</span>
@@ -456,10 +456,6 @@ html[data-theme=dark] .asr{color:#b8d9d1}
     <p class="sub rv">A one-minute animated route through the four stops, with narration and music. Then share the campaign post.</p>
     <div class="gg" id="gg"></div>
     <div class="soc rv" id="soc" hidden></div>
-    <div class="igw rv" id="igw">
-      <div class="igt"><span class="kicker" style="margin:0">On Instagram</span><a class="btn sec" href="https://www.instagram.com/p/DhGENt0tvLm/" target="_blank" rel="noopener">Open the post</a></div>
-      <iframe class="igf" src="https://www.instagram.com/p/DhGENt0tvLm/embed/" title="The Other Peranakan campaign post on Instagram" loading="lazy" allowtransparency="true" scrolling="no" frameborder="0"></iframe>
-    </div>
   </div>
 </section>
 <div class="lb" id="lb"><button id="lbX" aria-label="Close">×</button><div class="in"><div id="lbS"></div><p id="lbP"></p></div></div>
@@ -487,9 +483,7 @@ html[data-theme=dark] .asr{color:#b8d9d1}
     <div class="pp">
       <div class="pcard rv"><img id="pimg" alt="Your Heritage Passport card"></div>
       <div class="pctl rv">
-        <label for="pname">Explorer name (optional, not stored)</label>
-        <input id="pname" maxlength="24" placeholder="Your name">
-        <div class="stat"><div><b id="sDone">0</b>stops done</div><div><b id="sHs">0</b>stories found</div><div><b id="sLeft">4</b>to go</div></div>
+                <div class="stat"><div><b id="sDone">0</b>stops done</div><div><b id="sHs">0</b>stories found</div><div><b id="sLeft">4</b>to go</div></div>
         <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
           <a class="btn pri" href="#explore">Continue the trail</a>
           <button class="btn sec" id="copyLink">Copy site link</button>
@@ -636,27 +630,27 @@ const QUADS=[[0,0,450,450],[450,0,450,450],[450,450,450,449],[0,450,450,449]];
 const STOPS=[
  {id:0,name:'Chetti Museum',short:'Chetti Museum',kind:'Museum · Kampung Chetti entrance',scene:'museum',q:'Chetti Museum Melaka',min:30,tags:['History','Community'],
   blurb:'A small museum that explains the community before you step into the village.',
-  hs:[{x:50,y:29,t:'A small museum, a big introduction',d:'The Chetti Museum opened in 2003 and is the easiest place to begin. It gathers clothing, household items and objects linked to important moments in Chetti life, so the village makes more sense once you walk in.'},
-      {x:50,y:72,t:'Objects that explain customs',d:'Displays include a wedding dais. Chetti wedding customs are a good example of cultural blending: Hindu ceremony, Malay-influenced clothing and everyday practice, all in one tradition.'},
-      {x:22,y:62,t:'Faces from the past',d:'The museum is reported to hold artefacts together with old photographs of the community. Look for the people behind the objects: this is a living community, not a closed chapter.'}],
+  hs:[{x:51,y:27,t:'A small museum, a big introduction',d:'The Chetti Museum opened in 2003 and is the easiest place to begin. It gathers clothing, household items and objects linked to important moments in Chetti life, so the village makes more sense once you walk in.'},
+      {x:51,y:76,t:'Objects that explain customs',d:'Displays include a wedding dais. Chetti wedding customs are a good example of cultural blending: Hindu ceremony, Malay-influenced clothing and everyday practice, all in one tradition.'},
+      {x:36,y:40,t:'Faces from the past',d:'The museum is reported to hold artefacts together with old photographs of the community. Look for the people behind the objects: this is a living community, not a closed chapter.'}],
   facts:'Inside Kampung Chetti, Gajah Berang. Check opening hours before you go.'},
  {id:1,name:'Kampung Chetti (Chetti Village)',short:'Kampung Chetti',kind:'Living heritage village · Gajah Berang',scene:'village',q:'Kampung Chetti Gajah Berang Melaka',min:40,tags:['Community','Architecture'],
   blurb:'The living heart of the community, still home to Chetti families.',
-  hs:[{x:50,y:34,t:'A name with a mystery',d:'The village sits on Jalan Gajah Berang, and visitors are greeted by a gateway topped with elephants. Some speculate that "Gajah Berang" may come from Kanchipuram, the Tamil Nadu town many Chetti families may trace their roots to.'},
-      {x:50,y:84,t:'Drawings on the lane',d:'Visitors have noted colorful, chalk-like drawings along the lane. They are a reminder that this is a place people use every day, not a museum set.'},
-      {x:80,y:52,t:'A village that still lives',d:'The village is a residential, cultural and religious space. It is a small community: reports mention fewer than thirty families. Please keep to public lanes and respect residents\' privacy.'}],
+  hs:[{x:50,y:27,t:'A name with a mystery',d:'The village sits on Jalan Gajah Berang, and visitors are greeted by a gateway topped with elephants. Some speculate that "Gajah Berang" may come from Kanchipuram, the Tamil Nadu town many Chetti families may trace their roots to.'},
+      {x:48,y:72,t:'Drawings on the lane',d:'Visitors have noted colorful, chalk-like drawings along the lane. They are a reminder that this is a place people use every day, not a museum set.'},
+      {x:83,y:55,t:'A village that still lives',d:'The village is a residential, cultural and religious space. It is a small community: reports mention fewer than thirty families. Please keep to public lanes and respect residents\' privacy.'}],
   facts:'Heritage-protected village. Residents live here: please be quiet and discreet.'},
  {id:2,name:'Sri Muthu Mariamman Temple',short:'Sri Muthu Mariamman',kind:'Temple · inside Kampung Chetti',scene:'mari',q:'Sri Muthu Mariamman Temple Gajah Berang Melaka',min:30,tags:['Faith','Architecture'],
   blurb:'The village temple at the end of the lane, center of Chetti festivals.',
-  hs:[{x:50,y:30,t:'Two centuries of worship',d:'Sri Muthu Mariamman Temple is the main temple of Kampung Chetti, usually dated to about 1822. Locals also call it Dato\' Chachar. It has been renovated several times and still anchors village life.'},
-      {x:80,y:62,t:'Faith that stayed',d:'Chetti families adopted Malay language and dress. Many speak a Malay-based creole sprinkled with Tamil words, and wear sarong and kebaya. Through all of it, they kept their Hindu faith.'},
-      {x:18,y:40,t:'Festival season',d:'The temple\'s major celebration, Amman Thirunal (also called Datuk Chachar), is held around April to May each year. Deepavali, Bhogi and Pongal are also marked. Dates change, so confirm before planning.'}],
+  hs:[{x:50,y:26,t:'Two centuries of worship',d:'Sri Muthu Mariamman Temple is the main temple of Kampung Chetti, usually dated to about 1822. Locals also call it Dato\' Chachar. It has been renovated several times and still anchors village life.'},
+      {x:70,y:66,t:'Faith that stayed',d:'Chetti families adopted Malay language and dress. Many speak a Malay-based creole sprinkled with Tamil words, and wear sarong and kebaya. Through all of it, they kept their Hindu faith.'},
+      {x:17,y:30,t:'Festival season',d:'The temple\'s major celebration, Amman Thirunal (also called Datuk Chachar), is held around April to May each year. Deepavali, Bhogi and Pongal are also marked. Dates change, so confirm before planning.'}],
   facts:'Working place of worship. Dress modestly and ask before taking photographs.'},
  {id:3,name:'Sri Poyatha Venayagar Moorthi Temple',short:'Sri Poyatha Temple',kind:'Temple · Jalan Tukang Emas, historic center',scene:'poyatha',q:'Sri Poyatha Moorthi Temple Melaka',min:45,tags:['History','Faith','Architecture'],
   blurb:'A 1781 temple in the old city, founded by a Chetti leader.',
   hs:[{x:50,y:22,t:'Built in 1781',d:'The temple was established in 1781 by Thaivanayagam Chitty, a leader of the Chetti community. It shows how deeply the Chetti shaped Melaka\'s religious landscape, well beyond their own village.'},
-      {x:24,y:52,t:'A style of its own',d:'It is described as a Chitty-style, simplified Dravidian temple. Notice the bright bands of color and compact scale, very different from the grand temples of South India.'},
-      {x:50,y:74,t:'Old, and still in use',d:'Several sources call it one of the oldest functioning Hindu temples in Malaysia, and some say in Southeast Asia. It sits on Jalan Tukang Emas in the historic center, outside Kampung Chetti. The Chetti are reported to care for around ten temples in Melaka.'}],
+      {x:20,y:46,t:'A style of its own',d:'It is described as a Chitty-style, simplified Dravidian temple. Notice the bright bands of color and compact scale, very different from the grand temples of South India.'},
+      {x:50,y:64,t:'Old, and still in use',d:'Several sources call it one of the oldest functioning Hindu temples in Malaysia, and some say in Southeast Asia. It sits on Jalan Tukang Emas in the historic center, outside Kampung Chetti. The Chetti are reported to care for around ten temples in Melaka.'}],
   facts:'Outside the village, in the city center. Confirm route and visiting hours.'}
 ];
 const EVENTS=[
@@ -690,7 +684,7 @@ const save=()=>{try{localStorage.setItem('top_progress_v1',JSON.stringify(state)
 const doneStop=i=>state.hs[i].length>=3;
 const nDone=()=>STOPS.filter(s=>doneStop(s.id)).length;
 const nHs=()=>STOPS.reduce((a,s)=>a+state.hs[s.id].length,0);
-let cur=0;
+let cur=Math.max(0,Math.min(3,+state.cur||0));
 
 /* ====================== TILE ====================== */
 const TILECSS='.m{fill:var(--m)}.t{fill:var(--t)}.d{fill:var(--d)}.lk{--m:#dfeae6;--t:#b2cac3;--d:#85a29a}.lkd{--m:#c9fdf5;--t:#44c4b1;--d:#2c7a6d}.hov{--m:#fdd3ad;--t:#2c7a6d;--d:#143a33;opacity:0;transition:opacity .3s;pointer-events:none}.op{--m:#c9fdf5;--t:#44c4b1;--d:#2c7a6d}';
@@ -860,8 +854,9 @@ function speak(t){try{if(!('speechSynthesis' in window))return false;speechSynth
 function renderTabs(){$('#tabs').innerHTML=STOPS.map((s,i)=>`<button class="tab" role="tab" aria-selected="${i===cur}" data-i="${i}"><span class="tn"><span>${i+1}</span></span>${s.short}</button>`).join('');
  $$('.tab').forEach(t=>{t.classList.toggle('done',doneStop(+t.dataset.i));t.addEventListener('click',()=>{cur=+t.dataset.i;renderStop()})})}
 function renderStop(){
+ state.cur=cur;save();
  const s=STOPS[cur];renderTabs();const seen=state.hs[cur];
- $('#scene').innerHTML=scene(s.scene,'x')+`<span class="lab">${s.name}</span><span class="cnt" id="cnt">${seen.length} / 3 found</span><span class="ph">${LABELS[s.scene]}</span>`+
+ $('#scene').innerHTML=`<img class="sc art" src="media/art/stop${cur+1}.png" alt="Illustration of ${esc(s.name)}">`+`<span class="cnt" id="cnt">${seen.length} / 3 found</span>`+
   s.hs.map((h,i)=>`<button class="hs ${seen.includes(i)?'seen':''}" data-h="${i}" style="left:${h.x}%;top:${h.y}%" aria-label="Hotspot ${i+1}: ${h.t}"><span>${i+1}</span></button>`).join('');
  $$('.hs').forEach(b=>b.addEventListener('click',()=>reveal(+b.dataset.h)));
  $('#panel').innerHTML=`<div class="k">Stop ${cur+1} of 4 · ${s.kind}</div><h3 id="pt">Tap a glowing dot</h3><div class="txt" id="px">Each dot hides a short story about <b>${s.short}</b>. Find all three to unlock this quarter of the tile.</div>
@@ -870,8 +865,8 @@ function renderStop(){
   <div class="stepper"><button class="btn sec" id="prev" ${cur===0?'disabled style="opacity:.4"':''}>← Previous</button><button class="btn sec" id="next">${cur===3?'See passport →':'Next stop →'}</button></div>`;
  $$('.chip').forEach(c=>c.addEventListener('click',()=>{if(seen.includes(+c.dataset.c))reveal(+c.dataset.c,true)}));
  $('#prev').onclick=()=>{if(cur>0){cur--;renderStop()}};$('#next').onclick=()=>{if(cur<3){cur++;renderStop()}else $('#passport').scrollIntoView({behavior:'smooth'})};
- const sc=$('#scene');sc.onmousemove=e=>{if(!matchMedia('(pointer:fine)').matches)return;const r=sc.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const svg=$('svg.sc',sc);svg.style.transform=`scale(1.06) translate(${-x*14}px,${-y*10}px)`};
- sc.onmouseleave=()=>{const v=$('svg.sc',sc);if(v)v.style.transform=''};
+ const sc=$('#scene');sc.onmousemove=e=>{if(!matchMedia('(pointer:fine)').matches)return;const r=sc.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const svg=$('.sc',sc);svg.style.transform=`scale(1.09) translate(${-x*14}px,${-y*10}px)`};
+ sc.onmouseleave=()=>{const v=$('.sc',sc);if(v)v.style.transform=''};
  bindPslot();
 }
 function reveal(i,silent){
@@ -1026,7 +1021,7 @@ async function loadPhotos(){
  await Promise.all(Object.keys(PHOTOS).map(async k=>{const p=PHOTOS[k];if(p.hd&&await tryImg(p.hd)){PH[k]={src:p.hd,credit:p.hdCredit,page:p.hdPage}}else if(await tryImg(p.local)){PH[k]={src:p.local,credit:(window.PHOTO_CREDITS&&window.PHOTO_CREDITS[k])||'',page:''}}else if(await tryImg(p.remote)){PH[k]={src:p.remote,credit:p.credit,page:p.page}}}));
  await Promise.all(Object.keys(PHOTOS).map(async k=>{const arr=PHOTOS[k].more||[];if(!arr.length)return;const ok=(await Promise.all(arr.map(async m=>{const src=FP+encodeURIComponent(m.f)+'?width=900';return(await tryImg(src))?{src,credit:m.c,page:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(m.f),cap:m.t}:null}))).filter(Boolean);if(!ok.length)return;if(PH[k])PH[k].more=ok;else{PH[k]=ok.shift();PH[k].more=ok}}));
  try{updGallery();bindPslot();updCredits()}catch(e){}
- if(await tryImg(SOCIAL_SRC)){const el=$('#soc');if(el){el.hidden=false;el.innerHTML=`<button class="sb" id="socB" aria-label="Open the social media post"><img src="${SOCIAL_SRC}" alt="The Other Peranakan social media post" loading="lazy"></button><div><span class="kicker">The campaign post</span><h3>Share the story with someone new</h3><p>Our Instagram and Facebook post invites travelers to discover Melaka's other Peranakan heritage. Save it, post it, and send it to a friend who has never heard of the Chetti.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn pri" href="${SOCIAL_SRC}" download="the-other-peranakan-post.jpg">Save the post</a></div></div>`;$('#socB').onclick=()=>{$('#lbS').innerHTML=`<img src="${SOCIAL_SRC}" alt="The Other Peranakan social media post">`;$('#lbP').textContent='Social media single post';$('#lb').classList.add('open')}}}
+ if(await tryImg(SOCIAL_SRC)){const el=$('#soc');if(el){el.hidden=false;el.innerHTML=`<button class="sb" id="socB" aria-label="Open the social media post"><img src="${SOCIAL_SRC}" alt="The Other Peranakan social media post" loading="lazy"></button><div><span class="kicker">The campaign post</span><h3>Share the story with someone new</h3><p>Our Instagram and Facebook post invites travelers to discover Melaka's other Peranakan heritage. Save it, post it, and send it to a friend who has never heard of the Chetti.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn pri" href="${SOCIAL_SRC}" download="the-other-peranakan-post.jpg">Save the post</a><a class="btn sec" href="https://www.instagram.com/p/DhGENt0tvLm/" target="_blank" rel="noopener">Open the post</a></div></div>`;$('#socB').onclick=()=>{$('#lbS').innerHTML=`<img src="${SOCIAL_SRC}" alt="The Other Peranakan social media post">`;$('#lbP').textContent='Social media single post';$('#lb').classList.add('open')}}}
 }
 /* ====================== GALLERY ====================== */
 const GAL=[['museum','Chetti Museum','Where the story begins'],['village','Village gateway','Elephant-topped entrance'],['mari','Sri Muthu Mariamman','Temple lights at night'],['poyatha','Sri Poyatha Temple','Color on the old street']];
@@ -1157,7 +1152,7 @@ function doPass(){
   x.fillStyle='#10302b';x.font='400 84px Mahaputra,"Bodoni Moda",Georgia,serif';x.fillText('The Other Peranakan',540,205);
   x.drawImage(img,240,250,600,600);URL.revokeObjectURL(url);
   x.fillStyle='#2c7a6d';x.font='italic 500 34px "Bodoni Moda",Georgia,serif';x.fillText("Discover The Heritage You Haven't Heard Of",540,915);
-  const nm=($('#pname').value||'').trim();x.fillStyle='#10302b';x.font='700 44px "Source Sans 3",sans-serif';x.fillText(nm?nm+' explored the trail':'An explorer of the Chetti trail',540,985);
+  const nm='';x.fillStyle='#10302b';x.font='700 44px "Source Sans 3",sans-serif';x.fillText(nm?nm+' explored the trail':'An explorer of the Chetti trail',540,985);
   x.font='600 32px "Source Sans 3",sans-serif';x.textAlign='left';
   STOPS.forEach((s,i)=>{const y=1050+i*46;x.fillStyle=doneStop(i)?'#1f6f63':'#9aa8a4';x.fillText((doneStop(i)?'✓  ':'○  ')+s.short,120,y)});
   x.textAlign='center';x.fillStyle='#506360';x.font='600 26px "Source Sans 3",sans-serif';x.fillText(nDone()+' of 4 quarters · '+nHs()+' stories found',540,1262);
@@ -1166,9 +1161,8 @@ function doPass(){
  };
  img.onerror=()=>{};img.src=url;
 }
-$('#pname').addEventListener('input',drawPass);
 $('#copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('#copyMsg').textContent='Link copied ✓'}catch(e){$('#copyMsg').textContent='Copy is not available here — copy the address from your browser bar.'}};
-$('#resetBtn').onclick=()=>{state={hs:{0:[],1:[],2:[],3:[]}};save();renderStop();refreshAll()};
+$('#resetBtn').onclick=()=>{state={hs:{0:[],1:[],2:[],3:[]},cur:0};cur=0;save();renderStop();refreshAll()};
 
 /* ====================== REVEAL + NAV ====================== */
 const io=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
