@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Other Peranakan — Discover The Heritage You Haven't Heard Of</title>
-<meta name="claude:search" content="An animated, interactive heritage trail website about the Chetti (Indian Peranakan) community of Melaka, Malaysia. Visitors explore four heritage stops on an illustrated map, discover stories at clickable hotspots to unlock a four-part tile, plan a visit with a trip planner, and make a shareable Heritage Passport card. Teal, mint and cream with Peranakan tile patterns. A student advertising-design concept for Visit Malaysia 2026.">
+<meta name="description" content="An animated, interactive heritage trail website about the Chetti (Indian Peranakan) community of Melaka, Malaysia. Visitors explore four heritage stops on an illustrated map, discover stories at clickable hotspots to unlock a four-part tile, plan a visit with a trip planner, and make a shareable Heritage Passport card. Teal, mint and cream with Peranakan tile patterns. An advertising concept for Visit Malaysia 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
@@ -1132,7 +1132,7 @@ function aRender(force){
  if(A.mu&&A.end-t<3)A.mu.volume=Math.max(0,AN.musicVol*(A.end-t)/3);else if(A.mu)A.mu.volume=AN.musicVol;
 }
 aMount();
-/* Natural narration for the hotspot "Listen" buttons (ElevenLabs clips), with browser voice as a fallback */
+/* Natural narration for the hotspot "Listen" buttons (recorded clips), with browser voice as a fallback */
 let HSA=null;
 function playHS(si,hi,h,btn){
  try{if(HSA){HSA.pause();HSA=null}speechSynthesis&&speechSynthesis.cancel()}catch(e){}
